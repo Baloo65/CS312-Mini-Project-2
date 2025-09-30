@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= cocktail.name %> | Random Cocktail</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <form class="filter-form" action="/" method="get">
+    <div>
+    <label for="category">Category:</label>
+    <select name="category">
+        <option value="">-- Any --</option>
+        <option value="Alcoholic">Alcoholic</option>
+        <option value="Non_Alcoholic">Non-Alcoholic</option>
+    </select>
+
+    <select name="ingredient">
+        <option value="">-- Any --</option>
+        <option value="Vodka">Vodka</option>
+        <option value="Gin">Gin</option>
+        <option value="Rum">Rum</option>
+        <option value="Tequila">Tequila</option>
+        <option value="Whiskey">Whiskey</option>
+    </select>
+    </div>
+
+    <button type="submit">Filter</button>
+  </form>
+
+  <div class="container">
+
+    <div class="left-box">
+      <h1><%= cocktail.name %></h1>
+      <img src="<%= cocktail.image %>" alt="<%= cocktail.name %>">
+    </div>
+
+
+    <div class="right-box">
+      <div>
+        <h2>Instructions</h2>
+        <p><%= cocktail.instructions %></p>
+
+        <h2>Ingredients</h2>
+        <ul>
+          <% cocktail.ingredients.forEach(function(item) { %>
+            <li><%= item %></li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <button onclick="window.location.reload()">Get Another Drink</button>
+      <button onclick="window.location.href='/bars'">Find Bars Near Me</button>
+    </div>
+  </div>
+</body>
+</html>
+

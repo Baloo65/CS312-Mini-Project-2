@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nearby Bars</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="left-box">
+      <h1>Find Bars Near You</h1>
+      <p>Enter your location to see bars within 10 miles.</p>
+      <input id="lat" type="text" placeholder="Latitude">
+      <input id="lon" type="text" placeholder="Longitude">
+      <button id="searchBtn">Search Bars</button>
+    </div>
+    <div class="right-box">
+      <h2>Results</h2>
+      <ul id="results"></ul>
+    </div>
+  </div>
+
+  <script>
+    async function fetchBars(lat, lon) {
+      const radius = 16093; // 10 miles in meters
+      const query = `
+        [out:json];
+        node
+          ["amenity"="bar"]
+          (around:${radius},${lat},${lon});
+        out;
+      `;
+      const url = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        const results = data.elements;
+
+        const resultsList = document.getElementById("results");
+        resultsList.innerHTML = "";
+
+        if (results.length === 0) {
+          resultsList.innerHTML = "<li>No bars found nearby.</li>";
+          return;
+        }
+
+        results.forEach(bar => {
+          const li = document.createElement("li");
+          li.textContent = bar.tags.name || "Unnamed Bar";
+          resultsList.appendChild(li);
+        });
+      } catch (error) {
+        console.error("Error fetching bars:", error);
+      }
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const lat = document.getElementById("lat").value;
+      const lon = document.getElementById("lon").value;
+      if (lat && lon) {
+        fetchBars(lat, lon);
+      } else {
+        alert("Please enter both latitude and longitude.");
+      }
+    });
+  </script>
+</body>
+</html>
